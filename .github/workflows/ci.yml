@@ -1,0 +1,19 @@
+name: iOS Build CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Build Xcode project
+      run: |
+        xcodebuild -project MemoryViewIOS/MemoryViewIOS.xcodeproj -scheme MemoryViewIOS -sdk iphoneos clean build
